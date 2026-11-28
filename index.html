@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1456a0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ئامادەبوونی ڕۆژئاو">
+  <title>سیستەمی ئامادەبوونی قوتابیان | ڕۆژئاوای تێکەڵاو</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/school-logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/school-logo.png" alt="لۆگۆی قوتابخانە">
+    <div><strong>قوتابخانەی ڕۆژئاوای تێکەڵاو</strong><small>سیستەمی تۆمارکردنی ئامادەبوون</small></div>
+  </div>
+  <div class="clock"><strong id="clock">--:--</strong><span id="todayLabel">----</span></div>
+</header>
+
+<main>
+  <section class="welcome panel">
+    <div><span class="eyebrow">بەخێربێیت</span><h1>بەڕێوەبردنی ئامادەبوونی قوتابیان</h1>
+    <p>تۆمارکردن، چاودێری و ڕاپۆرتی ڕۆژانە لە یەک شوێن.</p></div>
+    <div class="today-pill"><span class="dot"></span><span id="todayLong">ئەمڕۆ</span></div>
+  </section>
+
+  <nav class="tabs" aria-label="بەشەکانی بەرنامە">
+    <button class="tab active" data-page="attendance">دەستپێکردن</button>
+    <button class="tab" data-page="add">زیادکردنی قوتابی</button>
+    <button class="tab" data-page="students">لیستی قوتابیان</button>
+    <button class="tab" data-page="reports">ڕاپۆرت</button>
+    <button class="tab" data-page="about">About</button>
+  </nav>
+
+  <section id="page-attendance" class="page active">
+    <div class="section-head"><div><span class="eyebrow">پشکنینی ڕۆژانە</span><h2>دەستپێکردنی تۆمارکردن</h2></div><span class="status-chip" id="dayStatus">تۆمار کراوە</span></div>
+    <div class="stats">
+      <div class="stat"><span>قوتابیان</span><strong id="totalCount">0</strong></div>
+      <div class="stat green"><span>ئامادە</span><strong id="presentCount">0</strong></div>
+      <div class="stat red"><span>نەهاتوو</span><strong id="absentCount">0</strong></div>
+      <div class="stat amber"><span>ماوە</span><strong id="pendingCount">0</strong></div>
+    </div>
+    <div class="toolbar">
+      <input id="attendanceSearch" type="search" placeholder="گەڕان بەدوای ناوی قوتابی..." aria-label="گەڕان">
+      <select id="gradeFilter"><option value="all">هەموو پۆلەکان</option><option value="10">پۆلی ١٠</option><option value="11">پۆلی ١١</option><option value="12">پۆلی ١٢</option></select>
+    </div>
+    <div class="hint">لەسەر «ئامادەیە» دابگرە بۆ تۆمارکردنی هاتنی قوتابی. لە کۆتایی ڕۆژدا «تەواوکردنی تۆمار» هەڵبژێرە؛ ئەوانەی تۆمار نەکراون بە نەهاتوو دادەنرێن.</div>
+    <div id="attendanceList" class="student-list"></div>
+    <div class="footer-actions"><button id="finalizeDay" class="btn danger">تەواوکردنی تۆماری ئەمڕۆ</button></div>
+  </section>
+
+  <section id="page-add" class="page">
+    <div class="section-head"><div><span class="eyebrow">تۆماری نوێ</span><h2>زیادکردنی قوتابی</h2></div></div>
+    <form id="studentForm" class="panel form-grid">
+      <label>ناوی تەواوی قوتابی<input id="studentName" required maxlength="90" placeholder="ناوی قوتابی"></label>
+      <label>پۆل<select id="studentGrade" required><option value="10">پۆلی ١٠</option><option value="11">پۆلی ١١</option><option value="12">پۆلی ١٢</option></select></label>
+      <label>کۆدی قوتابی (ئارەزوومەندانە)<input id="studentCode" maxlength="30" placeholder="بۆ نموونە: RZ-1001"></label>
+      <p class="form-note">کۆدی تایبەت بۆ جیاکردنەوەی قوتابیان بەکاربهێنە. ناوی قوتابی و کۆدەکە نابێت بۆ قوتابییەکی تر دووبارە بێتەوە.</p>
+      <button class="btn primary" type="submit">پاشەکەوتکردنی قوتابی</button>
+    </form>
+    <div id="addMessage" class="message" role="status"></div>
+  </section>
+
+  <section id="page-students" class="page">
+    <div class="section-head"><div><span class="eyebrow">بەڕێوەبردن</span><h2>لیستی قوتابیان</h2></div><strong id="rosterCount">0 قوتابی</strong></div>
+    <div class="toolbar"><input id="rosterSearch" type="search" placeholder="گەڕان بەدوای قوتابی..."><select id="rosterGrade"><option value="all">هەموو پۆلەکان</option><option value="10">پۆلی ١٠</option><option value="11">پۆلی ١١</option><option value="12">پۆلی ١٢</option></select></div>
+    <div id="rosterList" class="student-list"></div>
+    <div class="panel backup-panel"><h3>پاراستن و گەڕاندنەوەی داتا</h3><p>بۆ پاراستنی داتاکانت، بەردەوام پاشەکەوتی فایلێکی backup بکە.</p><div class="inline-actions"><button id="exportBackup" class="btn secondary">هەناردەکردنی backup</button><label class="btn secondary file-label">هێنانەوەی backup<input id="importBackup" type="file" accept="application/json"></label></div></div>
+  </section>
+
+  <section id="page-reports" class="page">
+    <div class="section-head"><div><span class="eyebrow">داتای ڕۆژانە</span><h2>ڕاپۆرتی ئامادەبوون</h2></div></div>
+    <div class="panel report-filter"><label>بەرواری ڕاپۆرت<input type="date" id="reportDate"></label><button id="loadReport" class="btn primary">پیشاندانی ڕاپۆرت</button></div>
+    <div id="reportArea" class="report-paper">
+      <div class="report-title"><img src="assets/school-logo.png" alt=""><div><h2>قوتابخانەی ڕۆژئاوای تێکەڵاو</h2><h3>ڕاپۆرتی ئامادەبوونی قوتابیان</h3></div></div>
+      <p id="reportDateText" class="report-date"></p>
+      <div class="stats report-stats"><div class="stat"><span>کۆی قوتابیان</span><strong id="rTotal">0</strong></div><div class="stat green"><span>ئامادە</span><strong id="rPresent">0</strong></div><div class="stat red"><span>نەهاتوو</span><strong id="rAbsent">0</strong></div></div>
+      <div id="reportTable"></div>
+      <p class="signature">واژۆی بەڕێوەبەر: ....................................</p>
+    </div>
+    <div class="footer-actions"><button id="wordExport" class="btn primary">هەناردەکردنی Word</button><button id="printReport" class="btn secondary">چاپکردنی A4</button></div>
+  </section>
+
+  <section id="page-about" class="page">
+    <div class="panel about-card"><img src="assets/school-logo.png" alt="لۆگۆی قوتابخانە"><h2>سیستەمی ئامادەبوونی قوتابیان</h2><p>تایبەت بە قوتابخانەی ڕۆژئاوای تێکەڵاو</p><div class="about-owner">دروستکراو و خاوەندارێتی: <strong>مامۆستا احمد غفور باشوری</strong></div><small>© 2026 مامۆستا احمد غفور باشوری. هەموو مافەکانی چاپ و بڵاوکردنەوە پارێزراون.</small><p class="privacy-note">ئەم وەشانە داتاکان لە ناو ئامێری خۆتدا هەڵدەگرێت. هیچ داتایەک بۆ سێرڤەر نانێردرێت.</p></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+<dialog id="editDialog"><form method="dialog" id="editForm" class="edit-box"><h3>دەستکاریکردنی قوتابی</h3><input type="hidden" id="editId"><label>ناو<input id="editName" required></label><label>پۆل<select id="editGrade"><option value="10">پۆلی ١٠</option><option value="11">پۆلی ١١</option><option value="12">پۆلی ١٢</option></select></label><label>کۆد<input id="editCode"></label><div class="inline-actions"><button class="btn primary" value="save">پاشەکەوت</button><button class="btn secondary" value="cancel">داخستن</button></div></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>
